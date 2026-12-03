@@ -1,4 +1,5 @@
 import {Routes, Route } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
 import Sidebar from "./components/Sidebar";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
@@ -19,6 +20,7 @@ const App = () => {
           <Route path='/likes' element={<LikesPage />} />
           <Route path='*' element={<h1>404 Not Found</h1>} />
         </Routes>
+        <Toaster position="top-center"/>
       </div>
     </div>
   )

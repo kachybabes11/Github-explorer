@@ -12,7 +12,8 @@ const Repo = ({ repo }) => {
       await navigator.clipboard.writeText(repo.clone_url);
       toast.success("Repo URL cloned to clipboard");
     } catch (error) {
-      toast.error("Clipboard write failed. ");
+        console.error("Clipboard write failed: ", error);
+       toast.error("Clipboard write failed. ");
     }
   };
 
