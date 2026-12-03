@@ -44,7 +44,7 @@ export const likeProfile = async (req, res) => {
 
     const targetUser = await User.findOne({ username });
     if (!targetUser) {
-      return res.status(404).json({ message: "GitHub user not found" });
+      return res.status(404).json({ message: "GitHub user not a member" });
     }
 
     const alreadyLiked = req.user.likedProfiles?.includes(username);
