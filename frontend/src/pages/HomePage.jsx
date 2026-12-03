@@ -18,7 +18,7 @@ const HomePage = () => {
     async (username = "burakorkmez") => {
       setLoading(true);
       try {
-        const res = await fetch(`/api/users/profile/${username}`);
+        const res = await fetch(`/api/v1/users/profile/${username}`);
         const { repos, userProfile } = await res.json();
 
         repos.sort((a, b) => new Date(b.created_at) - new Date(a.created_at)); //descending, recent first
