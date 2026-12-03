@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { FaUnlockAlt, FaGithub } from "react-icons/fa";
-import { handleLoginWithGithub } from "../lib/function";
+import { handleLoginWithGithub } from "../utils/function";
 
 const SignUpPage = () => {
   return (

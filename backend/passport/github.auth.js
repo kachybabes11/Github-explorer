@@ -3,14 +3,17 @@ import "dotenv/config";
 import { Strategy as GitHubStrategy } from "passport-github2";
 import User from "../models/user.model.js";
 
-dotenv.config();
-
 passport.serializeUser(function (user, done) {
-  done(null, user);
+  done(null, user._id);
 });
 
-passport.deserializeUser(function (obj, done) {
-  done(null, obj);
+passport.deserializeUser(async function (id, done) {
+  try {
+    const user = await User.findById(id);
+    done(null, user);
+  } catch (error) {
+    done(error);
+  }
 });
 
 // Use the GitHubStrategy within Passport.
@@ -25,21 +28,21 @@ passport.use(
       callbackURL: process.env.GITHUB_CALLBACK_URL,
     },
     async function (accessToken, refreshToken, profile, done) {
-      const user = await User.findOne({ username: profile.username });
-      // signup
-      if (!user) {
-        const newUser = new User({
-          name: profile.displayName,
-          username: profile.username,
-          profileUrl: profile.profileUrl,
-          avatarUrl: profile.photos[0].value,
-          likedProfiles: [],
-          likedBy: [],
-        });
-        await newUser.save();
-        done(null, newUser);
-      } else {
+      try {
+        let user = await User.findOne({ username: profile.username });
+        if (!user) {
+          user = await User.create({
+            name: profile.displayName || "",
+            username: profile.username,
+            profileUrl: profile.profileUrl,
+            avatarUrl: profile.photos?.[0]?.value || "",
+            likedProfiles: [],
+            likedBy: [],
+          });
+        }
         done(null, user);
+      } catch (error) {
+        done(error);
       }
     },
   ),

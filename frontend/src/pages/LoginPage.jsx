@@ -1,6 +1,6 @@
 import { FaGithub } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import { handleLoginWithGithub } from "../lib/function";
+import { handleLoginWithGithub } from "../utils/function";
 
 const LoginPage = () => {
   return (

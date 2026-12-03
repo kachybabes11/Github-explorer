@@ -14,8 +14,9 @@ const ExplorePage = () => {
     setRepos([]);
     try {
       const res = await fetch("/api/v1/explore/repos/" + language);
-      const { repos } = await res.json();
-      setRepos(repos);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || data.message || "Failed to load repositories");
+      setRepos(data.repos || []);
 
       setSelectedLanguage(language);
     } catch (error) {

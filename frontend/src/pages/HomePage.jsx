@@ -15,11 +15,13 @@ const HomePage = () => {
   const [sortType, setSortType] = useState("recent");
 
   const getUserProfileAndRepos = useCallback(
-    async (username = "burakorkmez") => {
+    async (username = "kachybabes11") => {
       setLoading(true);
       try {
         const res = await fetch(`/api/v1/users/profile/${username}`);
-        const { repos, userProfile } = await res.json();
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "Failed to load profile");
+        const { repos = [], userProfile } = data;
 
         repos.sort((a, b) => new Date(b.created_at) - new Date(a.created_at)); //descending, recent first
 
@@ -37,6 +39,7 @@ const HomePage = () => {
   );
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     getUserProfileAndRepos();
   }, [getUserProfileAndRepos]);
 

@@ -15,11 +15,13 @@ router.get("/check", (req,res)=>{
     }
 } )
 router.get("/logout", (req,res)=>{
-    req.session.destroy((err) =>{
-        if(err){
-            res.json({message: "Errror logging out"})
-        }
-        res.json({message: "Logged out"})
-    })
+    req.logout((err) => {
+        if (err) return res.status(500).json({ message: "Error logging out" });
+        req.session.destroy((sessionError) => {
+            if (sessionError) return res.status(500).json({ message: "Error logging out" });
+            res.clearCookie("connect.sid");
+            res.json({ message: "Logged out" });
+        });
+    });
 })
 export default router;

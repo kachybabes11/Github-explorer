@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-import ProfileInfo from "../../frontend/src/components/ProfileInfo";
 
 const userSchema = new mongoose.Schema({
   username: {

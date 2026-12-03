@@ -11,7 +11,7 @@ const LikesPage = () => {
       try {
         const res = await fetch("/api/v1/users/likes", { credentials: "include" });
         const data = await res.json();
-        if (data.error) throw new Error(data.error);
+        if (!res.ok) throw new Error(data.error || data.message || "Failed to load likes");
 
         setLikes(data.likedBy);
       } catch (error) {
@@ -20,8 +20,6 @@ const LikesPage = () => {
     };
     getLikes();
   }, []);
-  console.log("likes:", likes);
-
   return (
     <div className="relative overflow-x-auto shadow-md rounded-lg px-4">
       <table className="w-full text-sm text-left rtl:text-right bg-glass overflow-hidden">

@@ -18,7 +18,8 @@ export const AuthContextProvider = ({ children }) => {
       try {
         const res = await fetch("/api/v1/auth/check", { credentials: "include" });
         const data = await res.json();
-        setAuthUser(data.user); // null or authenticated user object
+        if (!res.ok) throw new Error(data.message || "Failed to restore session");
+        setAuthUser(data.user);
       } catch (error) {
         toast.error(error.message);
       } finally {

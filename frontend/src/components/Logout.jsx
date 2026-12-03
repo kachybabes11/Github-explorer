@@ -1,7 +1,6 @@
 import { MdLogout } from "react-icons/md";
 import { useAuthContext } from "../context/AuthContext";
 import { toast } from "react-hot-toast";
-// TODO Implement Logout functionality
 
 const Logout = () => {
   const { authUser, setAuthUser } = useAuthContext();
@@ -10,7 +9,7 @@ const Logout = () => {
     try {
       const res = await fetch("/api/v1/auth/logout", { credentials: "include" });
       const data = await res.json();
-      console.log(data);
+      if (!res.ok) throw new Error(data.message || "Failed to log out");
       setAuthUser(null);
     } catch (error) {
       toast.error(error.message);
